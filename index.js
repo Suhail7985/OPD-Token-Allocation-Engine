@@ -8,14 +8,17 @@ app.use(express.json());
 // Initialize data FIRST
 initData();
 
-// Then run simulation
-const simulateDay = require("./simulation/simulateDay");
-simulateDay();
-
 // Setup routes
 app.use("/api", tokenRoutes);
 
 const PORT = 3000;
 app.listen(PORT, () => {
-  console.log(`OPD Token Engine running on port ${PORT}`);
+  console.log(`\nOPD Token Engine running on port ${PORT}`);
+  console.log(`Try: curl http://localhost:3000/api/health\n`);
+  
+  // Run simulation in the background AFTER server is listening
+  setTimeout(() => {
+    const simulateDay = require("./simulation/simulateDay");
+    simulateDay();
+  }, 100);
 });
